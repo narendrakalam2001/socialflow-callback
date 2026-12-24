@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialFlow login</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 32px 20px; text-align: center; color: #1b1f24; }
+  a.button { display: inline-block; margin-top: 20px; padding: 14px 28px; border-radius: 28px;
+             background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; }
+  small { color: #667085; display: block; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h2>Login complete</h2>
+<p>SocialFlow app khul jayegi. Na khule to neeche wala button dabao.</p>
+<a class="button" id="open" href="#">Open SocialFlow</a>
+<small><a id="release" href="#">Release build ke liye yahan dabao</a></small>
+<small>Ye page kuch store ya server ko nahi bhejta: result sirf aapke phone mein, app ko diya jata hai.</small>
+<script>
+  // Facebook puts the result after "#" (token) or "?" (refusal). Both are handed to the app unchanged.
+  var rest = location.hash || (location.search ? "#" + location.search.slice(1) : "");
+  // The debug APK (what GitHub Actions builds) uses the .debug scheme. A release build uses the plain one.
+  var debugTarget = "com.socialflow.ai.debug://meta-callback" + rest;
+  var releaseTarget = "com.socialflow.ai://meta-callback" + rest;
+  document.getElementById("open").href = debugTarget;
+  document.getElementById("release").href = releaseTarget;
+  location.replace(debugTarget);
+</script>
+</body>
+</html>
